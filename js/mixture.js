@@ -355,7 +355,7 @@ const MixturePage = {
             <div style="margin-top: 20px; padding: 16px; background: #e6f7ff; border-radius: 8px; border: 1px solid #91d5ff;">
                 <div style="font-size: 14px; color: #0050b3; line-height: 1.8;">
                     <strong>📋 糊麻搭接要求：</strong><br>
-                    1. ${fiberType}搭接宽度为 ${usage.overlap}%，即每幅搭接 ${(fiberData ? fiberData.standardWidth * overlapRatio : 0).toFixed(1)} cm<br>
+                    1. ${fiberType}搭接宽度为 ${usage.overlap}%，即每幅搭接 ${usage.overlapCm} cm<br>
                     2. 麻层应顺木纹方向铺贴，搭接处应压实赶平<br>
                     3. 阴阳角处应增强处理，增加搭接宽度<br>
                     4. 麻层应浸透油满，不得有干麻露出现象

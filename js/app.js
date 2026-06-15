@@ -160,18 +160,22 @@ const App = {
 
     calculateFiberUsage(area, fiberType, overlapRatio) {
         const fiberData = DizhangData.fiberMaterials[fiberType];
-        if (!fiberData) return { length: 0, weight: 0, area: 0 };
+        if (!fiberData) return { length: 0, weight: 0, area: 0, overlap: 0, stdWidth: 0, overlapCm: 0 };
 
-        const effectiveWidth = fiberData.standardWidth * (1 - overlapRatio);
-        const length = (area * 10000) / effectiveWidth;
+        const stdWidthMeters = fiberData.standardWidth / 100;
+        const effectiveWidthMeters = stdWidthMeters * (1 - overlapRatio);
+        const length = effectiveWidthMeters > 0 ? area / effectiveWidthMeters : 0;
         const weight = area * fiberData.usagePerSqm;
         const totalArea = area * (1 + overlapRatio);
+        const overlapCm = (fiberData.standardWidth * overlapRatio).toFixed(1);
 
         return {
             length: length.toFixed(2),
             weight: weight.toFixed(2),
             area: totalArea.toFixed(2),
-            overlap: (overlapRatio * 100).toFixed(0)
+            overlap: (overlapRatio * 100).toFixed(0),
+            stdWidth: fiberData.standardWidth,
+            overlapCm: overlapCm
         };
     },
 
